@@ -2,7 +2,7 @@
 *Based on Center of Hope Counseling, Mount Pleasant, MI*
 
 BIS 698 Information Systems Project · **Group 5**  
-Mounika Chinnam · Mariia Khomenko · Durga Bhavani Chinthapalli · Karthik Gopathi · Pavan Kumar Thotakura
+Mariia Khomenko · Mounika Chinnam · Durga Bhavani Chinthapalli · Karthik Gopathi · Pavan Kumar Thotakura
 
 A role-based web application for a counseling center, built with **Python (Streamlit)** and **MySQL**. Clients request counseling and manage insurance; intake staff review requests, schedule appointments, verify insurance and track invoices; therapists manage appointments and availability; referral coordinators track outside-provider referrals; administrators manage users, counseling reasons and reports.
 
@@ -18,24 +18,67 @@ counseling_mis/
 ├── sql/schema.sql         # Tables, constraints and sample data
 ├── auth.py / db.py        # Login and database helpers
 ├── config.example.py      # Copy to config.py and add your MySQL details
+├── run_app.py             # Launcher used to build an optional Windows .exe
 ├── reset_passwords.py     # Sets the demo password for all sample accounts
 ├── requirements.txt
 └── docs/images/           # Screenshots used in this README
 ```
 
 ## How to Run
-1. Create a MySQL schema and run `sql/schema.sql` in MySQL Workbench.
-2. Copy `config.example.py` to `config.py` and enter your MySQL host, user, password and database.
-3. Install packages:
-   ```
-   python -m venv .venv
-   .venv\Scripts\activate        # Windows  (Mac: source .venv/bin/activate)
-   pip install -r requirements.txt
-   ```
-4. Set the demo passwords: `python reset_passwords.py`
-5. Start the app: `streamlit run center_of_hope/app.py` and open http://localhost:8501
+
+### 1. Download and install (one time)
+| What | Where | Notes |
+|---|---|---|
+| **Python 3.10+** (we used 3.12) | https://www.python.org/downloads/ | On Windows, tick **"Add python.exe to PATH"** during install |
+| **MySQL Server 8.0** | https://dev.mysql.com/downloads/installer/ | Remember the **root password** you set during install |
+| **MySQL Workbench** | Included in the MySQL installer | Used to run the database script |
+| **This project** | Green **Code** button above → **Download ZIP** (or `git clone`) | Unzip it anywhere |
+
+### 2. Create the database
+1. Open **MySQL Workbench** and connect to your local MySQL (`localhost`, user `root`).
+2. Click the **Create schema** icon (cylinder with +), name it `counseling_mis`, click **Apply**.
+3. Double-click `counseling_mis` in the left panel so it is **bold** (selected).
+4. **File → Open SQL Script…** → choose `sql/schema.sql` → click the **lightning bolt** to run the whole file.
+   This creates all tables and loads the sample data. It can be re-run safely.
+
+### 3. Connect the app to your database
+In the project folder, make a copy of **`config.example.py`** and name it **`config.py`**.
+Open `config.py` and put in your own MySQL details:
+```python
+DB_HOST = "localhost"
+DB_USER = "root"
+DB_PASSWORD = "your MySQL root password"
+DB_NAME = "counseling_mis"
+```
+
+### 4. Install the Python packages
+Open a terminal **in the project folder** (the one containing `config.py`) and run:
+
+**Windows (PowerShell or Command Prompt)**
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+**Mac / Linux**
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 5. Set the demo passwords and start the app
+```
+python reset_passwords.py
+streamlit run center_of_hope/app.py
+```
+The app opens in your browser at **http://localhost:8501**. Keep the terminal open while using it; press **Ctrl + C** to stop.
+
+Next time, you only need to open a terminal in the folder, activate `.venv` (step 4, line 2) and run `streamlit run center_of_hope/app.py`.
 
 ### Demo accounts
+All sample accounts use the password **`Password123!`** (set by `reset_passwords.py`).
+
 | Role | Email |
 |---|---|
 | Administrator | alice.morgan@example.com |
@@ -44,7 +87,17 @@ counseling_mis/
 | Therapist | samuel.okafor@example.com |
 | Client | grace.kim@example.com |
 
-All sample accounts use the demo password set by `reset_passwords.py`.
+New client accounts can also be created with **Create an Account** on the login page.
+
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| `python` is not recognized | Reinstall Python with **"Add python.exe to PATH"** ticked, then open a new terminal |
+| PowerShell says running scripts is disabled | Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then activate again |
+| `No module named ...` | Make sure `.venv` is activated, then run `pip install -r requirements.txt` again |
+| `Can't connect to MySQL` / access denied | Check MySQL is running and the values in `config.py` match your MySQL login and schema name |
+| Login fails | Run `python reset_passwords.py` again (needed after re-running `schema.sql`) |
+| Date of birth calendar only shows 20 years | Type the date directly, e.g. `05/14/1998` |
 
 ## Contents
 - [Login View](#login-view)
