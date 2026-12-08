@@ -2,7 +2,7 @@
 *Based on Center of Hope Counseling, Mount Pleasant, MI*
 
 BIS 698 Information Systems Project · **Group 5**  
-Mariia Khomenko · Mounika Chinnam · Durga Bhavani Chinthapalli · Karthik Gopathi · Pavan Kumar Thotakura
+Mounika Chinnam · Mariia Khomenko · Durga Bhavani Chinthapalli · Karthik Gopathi · Pavan Kumar Thotakura
 
 A role-based web application for a counseling center, built with **Python (Streamlit)** and **MySQL**. Clients request counseling and manage insurance; intake staff review requests, schedule appointments, verify insurance and track invoices; therapists manage appointments and availability; referral coordinators track outside-provider referrals; administrators manage users, counseling reasons and reports.
 
