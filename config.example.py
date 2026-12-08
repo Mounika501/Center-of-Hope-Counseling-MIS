@@ -1,0 +1,4 @@
+DB_HOST = "141.209.241.91"
+DB_USER = "Fall2026BIS698MonG5"
+DB_PASSWORD = "your_password_here"
+DB_NAME = "Fall2026BIS698MonG5s"
